@@ -1,0 +1,10 @@
+{
+  "integration": "confluence",
+  "operation": "confluence.page.get",
+  "resource": {
+    "type": "page",
+    "page": "45678",
+    "space": "7654"
+  },
+  "parameters": {}
+}

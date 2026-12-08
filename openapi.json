@@ -1,0 +1,2310 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Courtier confluence",
+    "version": "0.1.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Origine HTTPS et préfixe fixés dans la connexion M3."
+    }
+  ],
+  "security": [
+    {
+      "confluenceBasic": []
+    }
+  ],
+  "paths": {
+    "/wiki/rest/api/search": {
+      "get": {
+        "operationId": "confluence.content.search",
+        "summary": "search",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "content": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "id": {
+                                "type": "string",
+                                "maxLength": 16384
+                              },
+                              "type": {
+                                "type": "string",
+                                "maxLength": 16384
+                              },
+                              "title": {
+                                "type": "string",
+                                "maxLength": 16384
+                              },
+                              "space": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "key": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "key"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "type",
+                              "title",
+                              "space"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "content"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "_links": {
+                      "type": "object",
+                      "properties": {
+                        "next": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "results"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          },
+          {
+            "name": "expand",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "content.space"
+            }
+          },
+          {
+            "name": "cql",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 120,
+              "pattern": "^type = page AND space = \"[A-Z][A-Z0-9_-]{0,29}\"$"
+            }
+          }
+        ]
+      }
+    },
+    "/wiki/api/v2/spaces": {
+      "get": {
+        "operationId": "confluence.space.list",
+        "summary": "space list",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "key": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "type": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "status": {
+                            "type": "string",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "key",
+                          "name",
+                          "type",
+                          "status"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "_links": {
+                      "type": "object",
+                      "properties": {
+                        "next": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "results"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          },
+          {
+            "name": "keys",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Z][A-Z0-9_-]{0,29}$"
+            }
+          }
+        ]
+      }
+    },
+    "/wiki/api/v2/spaces/{space}": {
+      "get": {
+        "operationId": "confluence.space.get",
+        "summary": "space get",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "key": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "name": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "type": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "status": {
+                      "type": "string",
+                      "maxLength": 16384
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "key",
+                    "name",
+                    "type",
+                    "status"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "space",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          {
+            "name": "description-format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "plain"
+            }
+          }
+        ]
+      }
+    },
+    "/wiki/api/v2/pages": {
+      "get": {
+        "operationId": "confluence.page.list",
+        "summary": "page list",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "spaceId": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "status": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "version": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "number": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "number"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "spaceId",
+                          "title",
+                          "status",
+                          "version"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "_links": {
+                      "type": "object",
+                      "properties": {
+                        "next": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "results"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          },
+          {
+            "name": "space-id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "confluence.page.create",
+        "summary": "page create",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "spaceId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "status": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "version": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "number": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "number"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "spaceId",
+                    "title",
+                    "status",
+                    "version"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "body": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "representation": {
+                        "const": "storage"
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "representation",
+                      "value"
+                    ]
+                  },
+                  "spaceId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240,
+                    "pattern": "^[1-9][0-9]{0,14}$"
+                  },
+                  "status": {
+                    "const": "current"
+                  },
+                  "parentId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240,
+                    "pattern": "^[1-9][0-9]{0,14}$"
+                  }
+                },
+                "required": [
+                  "title",
+                  "body",
+                  "spaceId",
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wiki/api/v2/pages/{page}": {
+      "get": {
+        "operationId": "confluence.page.get",
+        "summary": "page get",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "spaceId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "status": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "version": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "number": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "number"
+                      ]
+                    },
+                    "body": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "storage": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "representation": {
+                              "type": "string",
+                              "maxLength": 16384
+                            },
+                            "value": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "representation",
+                            "value"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "storage"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "spaceId",
+                    "title",
+                    "status",
+                    "version",
+                    "body"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          {
+            "name": "body-format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "storage"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "confluence.page.edit",
+        "summary": "page edit",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "spaceId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "status": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "version": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "number": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "number"
+                      ]
+                    },
+                    "body": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "storage": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "representation": {
+                              "type": "string",
+                              "maxLength": 16384
+                            },
+                            "value": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "representation",
+                            "value"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "storage"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "spaceId",
+                    "title",
+                    "status",
+                    "version",
+                    "body"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "Accord sur l’ID exact et accès fournisseur limité à l’espace. Fournir la version suivante et le corps complet relu.",
+        "parameters": [
+          {
+            "name": "page",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240,
+                    "pattern": "^[1-9][0-9]{0,14}$"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "body": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "representation": {
+                        "const": "storage"
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "representation",
+                      "value"
+                    ]
+                  },
+                  "status": {
+                    "const": "current"
+                  },
+                  "version": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "number": {
+                        "type": "integer",
+                        "minimum": 2,
+                        "maximum": 2147483647
+                      }
+                    },
+                    "required": [
+                      "number"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "body",
+                  "status",
+                  "version"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wiki/api/v2/blogposts": {
+      "get": {
+        "operationId": "confluence.blog.list",
+        "summary": "blog list",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "spaceId": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "status": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "version": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "number": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "number"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "spaceId",
+                          "title",
+                          "status",
+                          "version"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "_links": {
+                      "type": "object",
+                      "properties": {
+                        "next": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "results"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "limit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          },
+          {
+            "name": "space-id",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          }
+        ]
+      },
+      "post": {
+        "operationId": "confluence.blog.create",
+        "summary": "blog create",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "spaceId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "status": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "version": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "number": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "number"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "spaceId",
+                    "title",
+                    "status",
+                    "version"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "body": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "representation": {
+                        "const": "storage"
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "representation",
+                      "value"
+                    ]
+                  },
+                  "spaceId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240,
+                    "pattern": "^[1-9][0-9]{0,14}$"
+                  },
+                  "status": {
+                    "const": "current"
+                  }
+                },
+                "required": [
+                  "title",
+                  "body",
+                  "spaceId",
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wiki/api/v2/blogposts/{blog}": {
+      "get": {
+        "operationId": "confluence.blog.get",
+        "summary": "blog get",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "spaceId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "status": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "version": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "number": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "number"
+                      ]
+                    },
+                    "body": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "storage": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "representation": {
+                              "type": "string",
+                              "maxLength": 16384
+                            },
+                            "value": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "representation",
+                            "value"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "storage"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "spaceId",
+                    "title",
+                    "status",
+                    "version",
+                    "body"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "blog",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          {
+            "name": "body-format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "storage"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "confluence.blog.edit",
+        "summary": "blog edit",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "spaceId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "status": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "version": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "number": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "number"
+                      ]
+                    },
+                    "body": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "storage": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "representation": {
+                              "type": "string",
+                              "maxLength": 16384
+                            },
+                            "value": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "representation",
+                            "value"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "storage"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "spaceId",
+                    "title",
+                    "status",
+                    "version",
+                    "body"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "description": "Accord sur l’ID exact et accès fournisseur limité à l’espace. Fournir la version suivante et le corps complet relu.",
+        "parameters": [
+          {
+            "name": "blog",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240,
+                    "pattern": "^[1-9][0-9]{0,14}$"
+                  },
+                  "title": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 255
+                  },
+                  "body": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "representation": {
+                        "const": "storage"
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "representation",
+                      "value"
+                    ]
+                  },
+                  "status": {
+                    "const": "current"
+                  },
+                  "version": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "number": {
+                        "type": "integer",
+                        "minimum": 2,
+                        "maximum": 2147483647
+                      }
+                    },
+                    "required": [
+                      "number"
+                    ]
+                  }
+                },
+                "required": [
+                  "id",
+                  "title",
+                  "body",
+                  "status",
+                  "version"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wiki/api/v2/pages/{page}/footer-comments": {
+      "get": {
+        "operationId": "confluence.comment.list",
+        "summary": "comment list",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "pageId": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "status": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "body": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "storage": {
+                                "type": "object",
+                                "additionalProperties": true,
+                                "properties": {
+                                  "representation": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  },
+                                  "value": {
+                                    "type": "string",
+                                    "maxLength": 16384
+                                  }
+                                },
+                                "required": [
+                                  "representation",
+                                  "value"
+                                ]
+                              }
+                            },
+                            "required": [
+                              "storage"
+                            ]
+                          },
+                          "version": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "number": {
+                                "type": "integer",
+                                "minimum": 0,
+                                "maximum": 9007199254740991
+                              }
+                            },
+                            "required": [
+                              "number"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "pageId",
+                          "status",
+                          "body",
+                          "version"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "_links": {
+                      "type": "object",
+                      "properties": {
+                        "next": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "results"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          },
+          {
+            "name": "body-format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "storage"
+            }
+          }
+        ]
+      }
+    },
+    "/wiki/api/v2/footer-comments/{comment}": {
+      "get": {
+        "operationId": "confluence.comment.get",
+        "summary": "comment get",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "pageId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "status": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "body": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "storage": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "representation": {
+                              "type": "string",
+                              "maxLength": 16384
+                            },
+                            "value": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "representation",
+                            "value"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "storage"
+                      ]
+                    },
+                    "version": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "number": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "number"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "pageId",
+                    "status",
+                    "body",
+                    "version"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "comment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          {
+            "name": "body-format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "storage"
+            }
+          }
+        ]
+      },
+      "put": {
+        "operationId": "confluence.comment.edit",
+        "summary": "comment edit",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "pageId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "status": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "body": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "storage": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "representation": {
+                              "type": "string",
+                              "maxLength": 16384
+                            },
+                            "value": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "representation",
+                            "value"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "storage"
+                      ]
+                    },
+                    "version": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "number": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "number"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "pageId",
+                    "status",
+                    "body",
+                    "version"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "comment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "body": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "representation": {
+                        "const": "storage"
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "representation",
+                      "value"
+                    ]
+                  },
+                  "version": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "number": {
+                        "type": "integer",
+                        "minimum": 2,
+                        "maximum": 2147483647
+                      }
+                    },
+                    "required": [
+                      "number"
+                    ]
+                  }
+                },
+                "required": [
+                  "body",
+                  "version"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wiki/api/v2/footer-comments": {
+      "post": {
+        "operationId": "confluence.comment.create",
+        "summary": "comment create",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "pageId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "status": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "body": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "storage": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "representation": {
+                              "type": "string",
+                              "maxLength": 16384
+                            },
+                            "value": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "representation",
+                            "value"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "storage"
+                      ]
+                    },
+                    "version": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "number": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "number"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "pageId",
+                    "status",
+                    "body",
+                    "version"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "pageId": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240,
+                    "pattern": "^[1-9][0-9]{0,14}$"
+                  },
+                  "body": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "representation": {
+                        "const": "storage"
+                      },
+                      "value": {
+                        "type": "string",
+                        "minLength": 1,
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "representation",
+                      "value"
+                    ]
+                  }
+                },
+                "required": [
+                  "pageId",
+                  "body"
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wiki/api/v2/pages/{page}/labels": {
+      "get": {
+        "operationId": "confluence.label.list",
+        "summary": "label list",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "prefix": {
+                            "type": "string",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "prefix"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "_links": {
+                      "type": "object",
+                      "properties": {
+                        "next": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "results"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          }
+        ]
+      }
+    },
+    "/wiki/rest/api/content/{page}/label": {
+      "post": {
+        "operationId": "confluence.label.add",
+        "summary": "label add",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "name": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "prefix": {
+                            "type": "string",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "name",
+                          "prefix"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "_links": {
+                      "type": "object",
+                      "properties": {
+                        "next": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "results"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "properties": {
+                    "prefix": {
+                      "const": "global"
+                    },
+                    "name": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 240,
+                      "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+                    }
+                  },
+                  "required": [
+                    "prefix",
+                    "name"
+                  ]
+                },
+                "maxItems": 10
+              }
+            }
+          }
+        }
+      }
+    },
+    "/wiki/api/v2/pages/{page}/attachments": {
+      "get": {
+        "operationId": "confluence.attachment.list",
+        "summary": "attachment list",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "fileSize": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "mediaType": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "pageId": {
+                            "type": "string",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title",
+                          "fileSize",
+                          "mediaType",
+                          "pageId"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "_links": {
+                      "type": "object",
+                      "properties": {
+                        "next": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "results"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          }
+        ]
+      }
+    },
+    "/wiki/api/v2/attachments/{attachment}": {
+      "get": {
+        "operationId": "confluence.attachment.get",
+        "summary": "attachment get",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "fileSize": {
+                      "type": "integer",
+                      "minimum": 0,
+                      "maximum": 9007199254740991
+                    },
+                    "mediaType": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "pageId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "fileSize",
+                    "mediaType",
+                    "pageId"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "attachment",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^att[1-9][0-9]{0,14}$"
+            }
+          }
+        ]
+      }
+    },
+    "/wiki/api/v2/folders/{folder}": {
+      "get": {
+        "operationId": "confluence.folder.get",
+        "summary": "api GET /wiki/api/v2/folders/{id}",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "title": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "spaceId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "status": {
+                      "type": "string",
+                      "maxLength": 16384
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "title",
+                    "spaceId",
+                    "status"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "folder",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          }
+        ]
+      }
+    },
+    "/wiki/api/v2/pages/{page}/versions": {
+      "get": {
+        "operationId": "confluence.page.versions",
+        "summary": "api GET /wiki/api/v2/pages/{id}/versions",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "number": {
+                            "type": "integer",
+                            "minimum": 0,
+                            "maximum": 9007199254740991
+                          },
+                          "message": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "minorEdit": {
+                            "type": "boolean"
+                          },
+                          "createdAt": {
+                            "type": "string",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "number",
+                          "message",
+                          "minorEdit",
+                          "createdAt"
+                        ]
+                      },
+                      "maxItems": 20
+                    },
+                    "_links": {
+                      "type": "object",
+                      "properties": {
+                        "next": {
+                          "type": "null"
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "results"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "page",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 20
+            }
+          }
+        ]
+      }
+    },
+    "/wiki/api/v2/tasks/{task}": {
+      "put": {
+        "operationId": "confluence.task.update",
+        "summary": "api PUT /wiki/api/v2/tasks/{id}",
+        "responses": {
+          "200": {
+            "description": "Provider response",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "pageId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "spaceId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "status": {
+                      "type": "string",
+                      "maxLength": 16384
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "pageId",
+                    "spaceId",
+                    "status"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "task",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "status": {
+                    "enum": [
+                      "complete",
+                      "incomplete"
+                    ]
+                  }
+                },
+                "required": [
+                  "status"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "securitySchemes": {
+      "confluenceBasic": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  }
+}

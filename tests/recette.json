@@ -1,0 +1,1638 @@
+{
+  "authentication": {
+    "scheme": "confluenceBasic",
+    "mode": "basic",
+    "connectionType": "atlassian-confluence"
+  },
+  "cases": {
+    "confluence.content.search": {
+      "legacy": "search",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.content.search",
+        "resource": {
+          "type": "space-search",
+          "key": "ENG"
+        },
+        "parameters": {
+          "cql": "type = page AND space = \"ENG\""
+        }
+      },
+      "request": {
+        "method": "GET",
+        "path": "/wiki/rest/api/search",
+        "query": {
+          "cql": "type = page AND space = \"ENG\"",
+          "limit": 20,
+          "expand": "content.space"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/wiki/rest/api/search",
+        "query": {
+          "cql": "type = page AND space = \"ENG\"",
+          "limit": 20
+        }
+      },
+      "provider": {
+        "results": [
+          {
+            "content": {
+              "id": "12345",
+              "type": "page",
+              "title": "Déploiement",
+              "space": {
+                "key": "ENG",
+                "providerPrivate": "private-field-witness"
+              },
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "content": {
+              "id": "12345",
+              "type": "page",
+              "title": "Déploiement",
+              "space": {
+                "key": "ENG"
+              }
+            }
+          }
+        ]
+      },
+      "badParameters": {
+        "cql": "type = page AND space = \"OPS\""
+      },
+      "providerFailure": {
+        "results": [
+          {
+            "content": {
+              "id": "12345",
+              "type": "page",
+              "title": "Déploiement",
+              "space": {
+                "key": "ENG"
+              }
+            }
+          }
+        ],
+        "_links": {
+          "next": "/wiki/rest/api/search?cursor=or-other-scope"
+        }
+      },
+      "legacyProjection": {
+        "items": "/results"
+      }
+    },
+    "confluence.space.list": {
+      "legacy": "space list",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.space.list",
+        "resource": {
+          "type": "space",
+          "space": "6521",
+          "key": "ENG"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/wiki/api/v2/spaces",
+        "query": {
+          "limit": 20,
+          "keys": "ENG"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/wiki/api/v2/spaces",
+        "query": {
+          "limit": 20,
+          "keys": "ENG"
+        }
+      },
+      "provider": {
+        "results": [
+          {
+            "id": "6521",
+            "key": "ENG",
+            "name": "Engineering",
+            "type": "global",
+            "status": "current",
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "id": "6521",
+            "key": "ENG",
+            "name": "Engineering",
+            "type": "global",
+            "status": "current"
+          }
+        ]
+      },
+      "legacyProjection": {
+        "items": "/results"
+      }
+    },
+    "confluence.space.get": {
+      "legacy": "space get",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.space.get",
+        "resource": {
+          "type": "space",
+          "space": "6521",
+          "key": "ENG"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/wiki/api/v2/spaces/6521",
+        "query": {
+          "description-format": "plain"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/wiki/api/v2/spaces/6521",
+        "query": {
+          "description-format": "plain"
+        }
+      },
+      "provider": {
+        "id": "6521",
+        "key": "ENG",
+        "name": "Engineering",
+        "type": "global",
+        "status": "current",
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": "6521",
+        "key": "ENG",
+        "name": "Engineering",
+        "type": "global",
+        "status": "current"
+      },
+      "foreign": {
+        "id": "7654",
+        "key": "OPS",
+        "name": "Engineering",
+        "type": "global",
+        "status": "current",
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "key": "/key",
+        "name": "/name",
+        "type": "/type",
+        "status": "/status"
+      }
+    },
+    "confluence.page.list": {
+      "legacy": "page list",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.page.list",
+        "resource": {
+          "type": "space",
+          "space": "6521"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/wiki/api/v2/pages",
+        "query": {
+          "limit": 20,
+          "space-id": "6521"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/wiki/api/v2/pages",
+        "query": {
+          "limit": 20,
+          "space-id": "6521"
+        }
+      },
+      "provider": {
+        "results": [
+          {
+            "id": "12345",
+            "spaceId": "6521",
+            "title": "Déploiement",
+            "status": "current",
+            "version": {
+              "number": 7,
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "id": "12345",
+            "spaceId": "6521",
+            "title": "Déploiement",
+            "status": "current",
+            "version": {
+              "number": 7
+            }
+          }
+        ]
+      },
+      "foreign": {
+        "results": [
+          {
+            "id": "12345",
+            "spaceId": "7654",
+            "title": "Déploiement",
+            "status": "current",
+            "version": {
+              "number": 7,
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyProjection": {
+        "items": "/results"
+      }
+    },
+    "confluence.page.get": {
+      "legacy": "page get",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.page.get",
+        "resource": {
+          "type": "page",
+          "page": "12345",
+          "space": "6521"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/wiki/api/v2/pages/12345",
+        "query": {
+          "body-format": "storage"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/wiki/api/v2/pages/12345",
+        "query": {
+          "body-format": "storage"
+        }
+      },
+      "provider": {
+        "id": "12345",
+        "spaceId": "6521",
+        "title": "Déploiement",
+        "status": "current",
+        "version": {
+          "number": 7,
+          "providerPrivate": "private-field-witness"
+        },
+        "body": {
+          "storage": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": "12345",
+        "spaceId": "6521",
+        "title": "Déploiement",
+        "status": "current",
+        "version": {
+          "number": 7
+        },
+        "body": {
+          "storage": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          }
+        }
+      },
+      "foreign": {
+        "id": "99999",
+        "spaceId": "7654",
+        "title": "Déploiement",
+        "status": "current",
+        "version": {
+          "number": 7,
+          "providerPrivate": "private-field-witness"
+        },
+        "body": {
+          "storage": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "spaceId": "/spaceId",
+        "title": "/title",
+        "status": "/status",
+        "version": "/version",
+        "body": "/body"
+      }
+    },
+    "confluence.page.create": {
+      "legacy": "page create",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.page.create",
+        "resource": {
+          "type": "space",
+          "space": "6521"
+        },
+        "parameters": {
+          "title": "Déploiement",
+          "body": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>",
+          "parent": "12340"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/wiki/api/v2/pages",
+        "query": {},
+        "body": {
+          "title": "Déploiement",
+          "spaceId": "6521",
+          "status": "current",
+          "body": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          },
+          "parentId": "12340"
+        }
+      },
+      "legacyRequest": {
+        "method": "POST",
+        "path": "/wiki/api/v2/pages",
+        "query": {},
+        "body": {
+          "title": "Déploiement",
+          "spaceId": "6521",
+          "status": "current",
+          "body": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          },
+          "parentId": "12340"
+        }
+      },
+      "provider": {
+        "id": "12345",
+        "spaceId": "6521",
+        "title": "Déploiement",
+        "status": "current",
+        "version": {
+          "number": 7,
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": "12345",
+        "spaceId": "6521",
+        "title": "Déploiement",
+        "status": "current",
+        "version": {
+          "number": 7
+        }
+      },
+      "mutation": true,
+      "badParameters": {
+        "title": "Déploiement",
+        "body": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>",
+        "parent": "99999"
+      },
+      "verifyState": {
+        "/spaceId": "6521",
+        "/body/value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "spaceId": "/spaceId",
+        "title": "/title",
+        "status": "/status",
+        "version": "/version"
+      }
+    },
+    "confluence.page.edit": {
+      "legacy": "page edit",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.page.edit",
+        "resource": {
+          "type": "page",
+          "page": "12345",
+          "space": "6521"
+        },
+        "parameters": {
+          "title": "Déploiement revue",
+          "body": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>",
+          "nextVersion": 8
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "path": "/wiki/api/v2/pages/12345",
+        "query": {},
+        "body": {
+          "id": "12345",
+          "title": "Déploiement revue",
+          "body": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          },
+          "status": "current",
+          "version": {
+            "number": 8
+          }
+        }
+      },
+      "legacyRequest": {
+        "method": "PUT",
+        "path": "/wiki/api/v2/pages/12345",
+        "query": {},
+        "body": {
+          "id": "12345",
+          "title": "Déploiement revue",
+          "body": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          },
+          "status": "current",
+          "version": {
+            "number": 8
+          }
+        }
+      },
+      "provider": {
+        "id": "12345",
+        "spaceId": "6521",
+        "title": "Déploiement revue",
+        "status": "current",
+        "version": {
+          "number": 8,
+          "providerPrivate": "private-field-witness"
+        },
+        "body": {
+          "storage": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": "12345",
+        "spaceId": "6521",
+        "title": "Déploiement revue",
+        "status": "current",
+        "version": {
+          "number": 8
+        },
+        "body": {
+          "storage": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          }
+        }
+      },
+      "mutation": true,
+      "badParameters": {
+        "title": "Déploiement revue",
+        "body": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>",
+        "nextVersion": 7
+      },
+      "verifyState": {
+        "/version/number": 8,
+        "/body/value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+      },
+      "conflict": true,
+      "legacyProjection": {
+        "id": "/id",
+        "spaceId": "/spaceId",
+        "title": "/title",
+        "status": "/status",
+        "version": "/version",
+        "body": "/body"
+      }
+    },
+    "confluence.blog.list": {
+      "legacy": "blog list",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.blog.list",
+        "resource": {
+          "type": "space",
+          "space": "6521"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/wiki/api/v2/blogposts",
+        "query": {
+          "limit": 20,
+          "space-id": "6521"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/wiki/api/v2/blogposts",
+        "query": {
+          "limit": 20,
+          "space-id": "6521"
+        }
+      },
+      "provider": {
+        "results": [
+          {
+            "id": "4520",
+            "spaceId": "6521",
+            "title": "Journal de déploiement",
+            "status": "current",
+            "version": {
+              "number": 7,
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "id": "4520",
+            "spaceId": "6521",
+            "title": "Journal de déploiement",
+            "status": "current",
+            "version": {
+              "number": 7
+            }
+          }
+        ]
+      },
+      "foreign": {
+        "results": [
+          {
+            "id": "4520",
+            "spaceId": "7654",
+            "title": "Journal de déploiement",
+            "status": "current",
+            "version": {
+              "number": 7,
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyProjection": {
+        "items": "/results"
+      }
+    },
+    "confluence.blog.get": {
+      "legacy": "blog get",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.blog.get",
+        "resource": {
+          "type": "blogpost",
+          "blog": "4520",
+          "space": "6521"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/wiki/api/v2/blogposts/4520",
+        "query": {
+          "body-format": "storage"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/wiki/api/v2/blogposts/4520",
+        "query": {
+          "body-format": "storage"
+        }
+      },
+      "provider": {
+        "id": "4520",
+        "spaceId": "6521",
+        "title": "Journal de déploiement",
+        "status": "current",
+        "version": {
+          "number": 7,
+          "providerPrivate": "private-field-witness"
+        },
+        "body": {
+          "storage": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": "4520",
+        "spaceId": "6521",
+        "title": "Journal de déploiement",
+        "status": "current",
+        "version": {
+          "number": 7
+        },
+        "body": {
+          "storage": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          }
+        }
+      },
+      "foreign": {
+        "id": "99999",
+        "spaceId": "7654",
+        "title": "Journal de déploiement",
+        "status": "current",
+        "version": {
+          "number": 7,
+          "providerPrivate": "private-field-witness"
+        },
+        "body": {
+          "storage": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "spaceId": "/spaceId",
+        "title": "/title",
+        "status": "/status",
+        "version": "/version",
+        "body": "/body"
+      }
+    },
+    "confluence.blog.create": {
+      "legacy": "blog create",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.blog.create",
+        "resource": {
+          "type": "space",
+          "space": "6521"
+        },
+        "parameters": {
+          "title": "Journal de déploiement",
+          "body": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/wiki/api/v2/blogposts",
+        "query": {},
+        "body": {
+          "title": "Journal de déploiement",
+          "spaceId": "6521",
+          "status": "current",
+          "body": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          }
+        }
+      },
+      "legacyRequest": {
+        "method": "POST",
+        "path": "/wiki/api/v2/blogposts",
+        "query": {},
+        "body": {
+          "title": "Journal de déploiement",
+          "spaceId": "6521",
+          "status": "current",
+          "body": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          }
+        }
+      },
+      "provider": {
+        "id": "4520",
+        "spaceId": "6521",
+        "title": "Journal de déploiement",
+        "status": "current",
+        "version": {
+          "number": 7,
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": "4520",
+        "spaceId": "6521",
+        "title": "Journal de déploiement",
+        "status": "current",
+        "version": {
+          "number": 7
+        }
+      },
+      "mutation": true,
+      "badParameters": {
+        "title": "Journal de déploiement",
+        "body": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>",
+        "spaceId": "7654"
+      },
+      "verifyState": {
+        "/spaceId": "6521",
+        "/body/value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "spaceId": "/spaceId",
+        "title": "/title",
+        "status": "/status",
+        "version": "/version"
+      }
+    },
+    "confluence.blog.edit": {
+      "legacy": "blog edit",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.blog.edit",
+        "resource": {
+          "type": "blogpost",
+          "blog": "4520",
+          "space": "6521"
+        },
+        "parameters": {
+          "title": "Journal de déploiement revue",
+          "body": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>",
+          "nextVersion": 8
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "path": "/wiki/api/v2/blogposts/4520",
+        "query": {},
+        "body": {
+          "id": "4520",
+          "title": "Journal de déploiement revue",
+          "body": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          },
+          "status": "current",
+          "version": {
+            "number": 8
+          }
+        }
+      },
+      "legacyRequest": {
+        "method": "PUT",
+        "path": "/wiki/api/v2/blogposts/4520",
+        "query": {},
+        "body": {
+          "id": "4520",
+          "title": "Journal de déploiement revue",
+          "body": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          },
+          "status": "current",
+          "version": {
+            "number": 8
+          }
+        }
+      },
+      "provider": {
+        "id": "4520",
+        "spaceId": "6521",
+        "title": "Journal de déploiement revue",
+        "status": "current",
+        "version": {
+          "number": 8,
+          "providerPrivate": "private-field-witness"
+        },
+        "body": {
+          "storage": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": "4520",
+        "spaceId": "6521",
+        "title": "Journal de déploiement revue",
+        "status": "current",
+        "version": {
+          "number": 8
+        },
+        "body": {
+          "storage": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          }
+        }
+      },
+      "mutation": true,
+      "badParameters": {
+        "title": "Journal de déploiement revue",
+        "body": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>",
+        "nextVersion": 7
+      },
+      "verifyState": {
+        "/version/number": 8,
+        "/body/value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+      },
+      "conflict": true,
+      "legacyProjection": {
+        "id": "/id",
+        "spaceId": "/spaceId",
+        "title": "/title",
+        "status": "/status",
+        "version": "/version",
+        "body": "/body"
+      }
+    },
+    "confluence.comment.list": {
+      "legacy": "comment list",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.comment.list",
+        "resource": {
+          "type": "page",
+          "page": "12345",
+          "space": "6521"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/wiki/api/v2/pages/12345/footer-comments",
+        "query": {
+          "limit": 20,
+          "body-format": "storage"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/wiki/api/v2/pages/12345/footer-comments",
+        "query": {
+          "limit": 20,
+          "body-format": "storage"
+        }
+      },
+      "provider": {
+        "results": [
+          {
+            "id": "25000",
+            "pageId": "12345",
+            "status": "current",
+            "body": {
+              "storage": {
+                "representation": "storage",
+                "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>",
+                "providerPrivate": "private-field-witness"
+              },
+              "providerPrivate": "private-field-witness"
+            },
+            "version": {
+              "number": 7,
+              "providerPrivate": "private-field-witness"
+            },
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "id": "25000",
+            "pageId": "12345",
+            "status": "current",
+            "body": {
+              "storage": {
+                "representation": "storage",
+                "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+              }
+            },
+            "version": {
+              "number": 7
+            }
+          }
+        ]
+      },
+      "legacyProjection": {
+        "items": "/results"
+      }
+    },
+    "confluence.comment.get": {
+      "legacy": "comment get",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.comment.get",
+        "resource": {
+          "type": "page",
+          "page": "12345",
+          "space": "6521",
+          "comment": "25000"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/wiki/api/v2/footer-comments/25000",
+        "query": {
+          "body-format": "storage"
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/wiki/api/v2/footer-comments/25000",
+        "query": {
+          "body-format": "storage"
+        }
+      },
+      "provider": {
+        "id": "25000",
+        "pageId": "12345",
+        "status": "current",
+        "body": {
+          "storage": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "version": {
+          "number": 7,
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": "25000",
+        "pageId": "12345",
+        "status": "current",
+        "body": {
+          "storage": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          }
+        },
+        "version": {
+          "number": 7
+        }
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "pageId": "/pageId",
+        "status": "/status",
+        "body": "/body",
+        "version": "/version"
+      }
+    },
+    "confluence.comment.create": {
+      "legacy": "comment create",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.comment.create",
+        "resource": {
+          "type": "page",
+          "page": "12345",
+          "space": "6521"
+        },
+        "parameters": {
+          "body": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/wiki/api/v2/footer-comments",
+        "query": {},
+        "body": {
+          "pageId": "12345",
+          "body": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          }
+        }
+      },
+      "legacyRequest": {
+        "method": "POST",
+        "path": "/wiki/api/v2/footer-comments",
+        "query": {},
+        "body": {
+          "pageId": "12345",
+          "body": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          }
+        }
+      },
+      "provider": {
+        "id": "25000",
+        "pageId": "12345",
+        "status": "current",
+        "body": {
+          "storage": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "version": {
+          "number": 7,
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": "25000",
+        "pageId": "12345",
+        "status": "current",
+        "body": {
+          "storage": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          }
+        },
+        "version": {
+          "number": 7
+        }
+      },
+      "mutation": true,
+      "verifyState": {
+        "/pageId": "12345",
+        "/body/value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "pageId": "/pageId",
+        "status": "/status",
+        "body": "/body",
+        "version": "/version"
+      }
+    },
+    "confluence.comment.edit": {
+      "legacy": "comment edit",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.comment.edit",
+        "resource": {
+          "type": "page",
+          "page": "12345",
+          "space": "6521",
+          "comment": "25000"
+        },
+        "parameters": {
+          "body": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>",
+          "nextVersion": 8
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "path": "/wiki/api/v2/footer-comments/25000",
+        "query": {},
+        "body": {
+          "body": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          },
+          "version": {
+            "number": 8
+          }
+        }
+      },
+      "legacyRequest": {
+        "method": "PUT",
+        "path": "/wiki/api/v2/footer-comments/25000",
+        "query": {},
+        "body": {
+          "body": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          },
+          "version": {
+            "number": 8
+          }
+        }
+      },
+      "provider": {
+        "id": "25000",
+        "pageId": "12345",
+        "status": "current",
+        "body": {
+          "storage": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>",
+            "providerPrivate": "private-field-witness"
+          },
+          "providerPrivate": "private-field-witness"
+        },
+        "version": {
+          "number": 8,
+          "providerPrivate": "private-field-witness"
+        },
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": "25000",
+        "pageId": "12345",
+        "status": "current",
+        "body": {
+          "storage": {
+            "representation": "storage",
+            "value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+          }
+        },
+        "version": {
+          "number": 8
+        }
+      },
+      "mutation": true,
+      "verifyState": {
+        "/version/number": 8,
+        "/body/value": "<ac:structured-macro ac:name=\"info\"><ac:rich-text-body><p>Déploiement</p></ac:rich-text-body></ac:structured-macro>"
+      },
+      "conflict": true,
+      "legacyProjection": {
+        "id": "/id",
+        "pageId": "/pageId",
+        "status": "/status",
+        "body": "/body",
+        "version": "/version"
+      }
+    },
+    "confluence.label.list": {
+      "legacy": "label list",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.label.list",
+        "resource": {
+          "type": "page",
+          "page": "12345",
+          "space": "6521"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/wiki/api/v2/pages/12345/labels",
+        "query": {
+          "limit": 20
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/wiki/api/v2/pages/12345/labels",
+        "query": {
+          "limit": 20
+        }
+      },
+      "provider": {
+        "results": [
+          {
+            "id": "5600",
+            "name": "delivery",
+            "prefix": "global",
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "id": "5600",
+            "name": "delivery",
+            "prefix": "global"
+          }
+        ]
+      },
+      "legacyProjection": {
+        "items": "/results"
+      }
+    },
+    "confluence.label.add": {
+      "legacy": "label add",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.label.add",
+        "resource": {
+          "type": "page",
+          "page": "12345",
+          "space": "6521"
+        },
+        "parameters": {
+          "labels": [
+            {
+              "prefix": "global",
+              "name": "delivery"
+            }
+          ]
+        }
+      },
+      "request": {
+        "method": "POST",
+        "path": "/wiki/rest/api/content/12345/label",
+        "query": {},
+        "body": [
+          {
+            "prefix": "global",
+            "name": "delivery"
+          }
+        ]
+      },
+      "legacyRequest": {
+        "method": "POST",
+        "path": "/wiki/rest/api/content/12345/label",
+        "query": {},
+        "body": [
+          {
+            "prefix": "global",
+            "name": "delivery"
+          }
+        ]
+      },
+      "provider": {
+        "results": [
+          {
+            "id": "5600",
+            "name": "delivery",
+            "prefix": "global",
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "id": "5600",
+            "name": "delivery",
+            "prefix": "global"
+          }
+        ]
+      },
+      "mutation": true,
+      "verifyState": {
+        "/0/name": "delivery"
+      },
+      "legacyProjection": {
+        "items": "/results"
+      }
+    },
+    "confluence.attachment.list": {
+      "legacy": "attachment list",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.attachment.list",
+        "resource": {
+          "type": "page",
+          "page": "12345",
+          "space": "6521"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/wiki/api/v2/pages/12345/attachments",
+        "query": {
+          "limit": 20
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/wiki/api/v2/pages/12345/attachments",
+        "query": {
+          "limit": 20
+        }
+      },
+      "provider": {
+        "results": [
+          {
+            "id": "att123",
+            "title": "export.csv",
+            "fileSize": 312,
+            "mediaType": "text/csv",
+            "pageId": "12345",
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "id": "att123",
+            "title": "export.csv",
+            "fileSize": 312,
+            "mediaType": "text/csv",
+            "pageId": "12345"
+          }
+        ]
+      },
+      "legacyProjection": {
+        "items": "/results"
+      }
+    },
+    "confluence.attachment.get": {
+      "legacy": "attachment get",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.attachment.get",
+        "resource": {
+          "type": "page",
+          "page": "12345",
+          "space": "6521",
+          "attachment": "att123"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/wiki/api/v2/attachments/att123",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/wiki/api/v2/attachments/att123",
+        "query": {}
+      },
+      "provider": {
+        "id": "att123",
+        "title": "export.csv",
+        "fileSize": 312,
+        "mediaType": "text/csv",
+        "pageId": "12345",
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": "att123",
+        "title": "export.csv",
+        "fileSize": 312,
+        "mediaType": "text/csv",
+        "pageId": "12345"
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "title": "/title",
+        "fileSize": "/fileSize",
+        "mediaType": "/mediaType",
+        "pageId": "/pageId"
+      }
+    },
+    "confluence.folder.get": {
+      "legacy": "api GET /wiki/api/v2/folders/{id}",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.folder.get",
+        "resource": {
+          "type": "space",
+          "space": "6521",
+          "folder": "7777"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/wiki/api/v2/folders/7777",
+        "query": {}
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/wiki/api/v2/folders/7777",
+        "query": {}
+      },
+      "provider": {
+        "id": "7777",
+        "title": "Exports",
+        "spaceId": "6521",
+        "status": "current",
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": "7777",
+        "title": "Exports",
+        "spaceId": "6521",
+        "status": "current"
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "title": "/title",
+        "spaceId": "/spaceId",
+        "status": "/status"
+      }
+    },
+    "confluence.page.versions": {
+      "legacy": "api GET /wiki/api/v2/pages/{id}/versions",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.page.versions",
+        "resource": {
+          "type": "page",
+          "page": "12345",
+          "space": "6521"
+        },
+        "parameters": {}
+      },
+      "request": {
+        "method": "GET",
+        "path": "/wiki/api/v2/pages/12345/versions",
+        "query": {
+          "limit": 20
+        }
+      },
+      "legacyRequest": {
+        "method": "GET",
+        "path": "/wiki/api/v2/pages/12345/versions",
+        "query": {
+          "limit": 20
+        }
+      },
+      "provider": {
+        "results": [
+          {
+            "number": 7,
+            "message": "Texte relu",
+            "minorEdit": false,
+            "createdAt": "2026-12-08T08:00:00Z",
+            "providerPrivate": "private-field-witness"
+          }
+        ],
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "items": [
+          {
+            "number": 7,
+            "message": "Texte relu",
+            "minorEdit": false,
+            "createdAt": "2026-12-08T08:00:00Z"
+          }
+        ]
+      },
+      "legacyProjection": {
+        "items": "/results"
+      }
+    },
+    "confluence.task.update": {
+      "legacy": "api PUT /wiki/api/v2/tasks/{id}",
+      "call": {
+        "integration": "confluence",
+        "operation": "confluence.task.update",
+        "resource": {
+          "type": "page",
+          "page": "12345",
+          "space": "6521",
+          "task": "999"
+        },
+        "parameters": {
+          "status": "complete"
+        }
+      },
+      "request": {
+        "method": "PUT",
+        "path": "/wiki/api/v2/tasks/999",
+        "query": {},
+        "body": {
+          "status": "complete"
+        }
+      },
+      "legacyRequest": {
+        "method": "PUT",
+        "path": "/wiki/api/v2/tasks/999",
+        "query": {},
+        "body": {
+          "status": "complete"
+        }
+      },
+      "provider": {
+        "id": "999",
+        "pageId": "12345",
+        "spaceId": "6521",
+        "status": "complete",
+        "providerPrivate": "private-field-witness"
+      },
+      "legacyStatus": 200,
+      "status": 200,
+      "expected": {
+        "id": "999",
+        "pageId": "12345",
+        "spaceId": "6521",
+        "status": "complete"
+      },
+      "mutation": true,
+      "verifyState": {
+        "/status": "complete"
+      },
+      "legacyProjection": {
+        "id": "/id",
+        "pageId": "/pageId",
+        "spaceId": "/spaceId",
+        "status": "/status"
+      }
+    }
+  },
+  "blocked": {
+    "confluence.page.children": "Le rattachement doit être prouvé côté worker et lié à la requête. M3 ne compose pas les appels de contrôle. La liste des enfants directs ne donne pas le spaceId de chaque élément.",
+    "confluence.label.remove": "Le fournisseur confirme la mutation sans corps JSON. M3 renverrait un échec après la mutation.",
+    "confluence.comment.create_inline": "L’ancre doit rester liée à la version lue. M3 ne peut exécuter cette vérification avant la création.",
+    "confluence.content.property.get": "La valeur JSON dépend de la propriété. Une projection exige un schéma métier approuvé par clé."
+  }
+}
