@@ -1,0 +1,685 @@
+{
+  "cases": {
+    "confluence.page.children": [
+      {
+        "scenario": "normal",
+        "operation": "confluence.page.children",
+        "resource": {
+          "type": "children",
+          "page": {
+            "type": "page-scope",
+            "id": "12345",
+            "space": "6521",
+            "parent": "12340"
+          },
+          "children": [
+            {
+              "type": "page-scope",
+              "id": "12346",
+              "space": "6521",
+              "parent": "12345"
+            }
+          ]
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/wiki/api/v2/pages/12345",
+            "query": {},
+            "response": {
+              "status": 200,
+              "json": {
+                "id": "12345",
+                "spaceId": "6521",
+                "parentId": "12340"
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/wiki/api/v2/pages/12346",
+            "query": {},
+            "response": {
+              "status": 200,
+              "json": {
+                "id": "12346",
+                "spaceId": "6521",
+                "parentId": "12345"
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/wiki/api/v2/pages/12345/direct-children",
+            "query": {
+              "limit": 1
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "results": [
+                  {
+                    "id": "99999",
+                    "title": "Hors périmètre"
+                  }
+                ],
+                "_links": {
+                  "next": "/wiki/api/v2/pages/12345/direct-children?limit=1&cursor=page2"
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/wiki/api/v2/pages/12345",
+            "query": {},
+            "response": {
+              "status": 200,
+              "json": {
+                "id": "12345",
+                "spaceId": "6521",
+                "parentId": "12340"
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/wiki/api/v2/pages/12346",
+            "query": {},
+            "response": {
+              "status": 200,
+              "json": {
+                "id": "12346",
+                "spaceId": "6521",
+                "parentId": "12345"
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/wiki/api/v2/pages/12345/direct-children",
+            "query": {
+              "limit": 1,
+              "cursor": "page2"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "results": [
+                  {
+                    "id": "12346",
+                    "title": "Page enfant"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "status": 200,
+        "mutations": 0,
+        "expected": {
+          "items": [
+            {
+              "id": "12346",
+              "title": "Page enfant"
+            }
+          ]
+        },
+        "legacy": [
+          {
+            "method": "GET",
+            "path": "/wiki/api/v2/pages/12345/direct-children",
+            "query": {
+              "limit": 1
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "results": [
+                  {
+                    "id": "99999",
+                    "title": "Hors périmètre"
+                  }
+                ],
+                "_links": {
+                  "next": "/wiki/api/v2/pages/12345/direct-children?limit=1&cursor=page2"
+                }
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/wiki/api/v2/pages/12345/direct-children",
+            "query": {
+              "limit": 1,
+              "cursor": "page2"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "results": [
+                  {
+                    "id": "12346",
+                    "title": "Page enfant"
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/wiki/api/v2/pages/12345",
+                "query": {},
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": "12345",
+                    "spaceId": "6521",
+                    "parentId": "12340"
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/wiki/api/v2/pages/12346",
+                "query": {},
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": "12346",
+                    "spaceId": "6521",
+                    "parentId": "50000"
+                  }
+                }
+              }
+            ],
+            "status": 502
+          },
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/wiki/api/v2/pages/12345",
+                "query": {},
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": "12345",
+                    "spaceId": "6521",
+                    "parentId": "12340"
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/wiki/api/v2/pages/12346",
+                "query": {},
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": "12346",
+                    "spaceId": "6521",
+                    "parentId": "12345"
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/wiki/api/v2/pages/12345/direct-children",
+                "query": {
+                  "limit": 1
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "results": [],
+                    "_links": {
+                      "next": "/wiki/api/v2/pages/55555/direct-children?limit=1&cursor=foreign"
+                    }
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ]
+      }
+    ],
+    "confluence.label.remove": [
+      {
+        "scenario": "normal",
+        "operation": "confluence.label.remove",
+        "resource": {
+          "type": "page-label",
+          "page": {
+            "type": "page-scope",
+            "id": "12345",
+            "space": "6521",
+            "parent": "12340"
+          },
+          "label": "delivery"
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/wiki/api/v2/pages/12345",
+            "query": {},
+            "response": {
+              "status": 200,
+              "json": {
+                "id": "12345",
+                "spaceId": "6521",
+                "parentId": "12340"
+              }
+            }
+          },
+          {
+            "method": "DELETE",
+            "path": "/wiki/rest/api/content/12345/label",
+            "query": {
+              "name": "delivery"
+            },
+            "response": {
+              "status": 204
+            }
+          }
+        ],
+        "status": 204,
+        "mutations": 1,
+        "legacy": [
+          {
+            "method": "DELETE",
+            "path": "/wiki/rest/api/content/12345/label",
+            "query": {
+              "name": "delivery"
+            },
+            "response": {
+              "status": 204
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/wiki/api/v2/pages/12345",
+                "query": {},
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": "12345",
+                    "spaceId": "7000",
+                    "parentId": "12340"
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ],
+        "readback": {
+          "method": "GET",
+          "path": "/wiki/api/v2/pages/12345/labels",
+          "query": {},
+          "response": {
+            "status": 200,
+            "json": {
+              "results": [
+                {
+                  "name": "keep"
+                }
+              ]
+            }
+          }
+        }
+      }
+    ],
+    "confluence.content.property.get": [
+      {
+        "scenario": "normal",
+        "operation": "confluence.content.property.get",
+        "resource": {
+          "type": "content-property",
+          "page": {
+            "type": "page-scope",
+            "id": "12345",
+            "space": "6521",
+            "parent": "12340"
+          },
+          "key": "settings"
+        },
+        "parameters": {},
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/wiki/api/v2/pages/12345",
+            "query": {},
+            "response": {
+              "status": 200,
+              "json": {
+                "id": "12345",
+                "spaceId": "6521",
+                "parentId": "12340"
+              }
+            }
+          },
+          {
+            "method": "GET",
+            "path": "/wiki/api/v2/pages/12345/properties",
+            "query": {
+              "key": "settings"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "results": [
+                  {
+                    "key": "settings",
+                    "value": {
+                      "enabled": true,
+                      "ownerNote": "witness-private"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "status": 200,
+        "mutations": 0,
+        "expected": {
+          "value": {
+            "enabled": true
+          }
+        },
+        "legacy": [
+          {
+            "method": "GET",
+            "path": "/wiki/api/v2/pages/12345/properties",
+            "query": {
+              "key": "settings"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "results": [
+                  {
+                    "key": "settings",
+                    "value": {
+                      "enabled": true,
+                      "ownerNote": "witness-private"
+                    }
+                  }
+                ]
+              }
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/wiki/api/v2/pages/12345",
+                "query": {},
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": "12345",
+                    "spaceId": "6521",
+                    "parentId": "12340"
+                  }
+                }
+              },
+              {
+                "method": "GET",
+                "path": "/wiki/api/v2/pages/12345/properties",
+                "query": {
+                  "key": "settings"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "results": [
+                      {
+                        "key": "private",
+                        "value": {
+                          "enabled": true
+                        }
+                      }
+                    ]
+                  }
+                }
+              }
+            ],
+            "status": 502
+          },
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/wiki/api/v2/pages/12345",
+                "query": {},
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": "12345",
+                    "spaceId": "7000",
+                    "parentId": "12340"
+                  }
+                }
+              }
+            ],
+            "status": 502
+          }
+        ]
+      }
+    ],
+    "confluence.comment.create_inline": [
+      {
+        "scenario": "normal",
+        "operation": "confluence.comment.create_inline",
+        "resource": {
+          "type": "inline-comment",
+          "page": {
+            "type": "page-anchor",
+            "id": "12345",
+            "space": "6521",
+            "parent": "12340",
+            "anchor": "Déploiement"
+          },
+          "version": 7
+        },
+        "parameters": {
+          "text": "<p>Relu.</p>"
+        },
+        "provider": [
+          {
+            "method": "GET",
+            "path": "/wiki/api/v2/pages/12345",
+            "query": {
+              "body-format": "storage"
+            },
+            "response": {
+              "status": 200,
+              "json": {
+                "id": "12345",
+                "spaceId": "6521",
+                "parentId": "12340",
+                "version": {
+                  "number": 7
+                },
+                "body": {
+                  "storage": {
+                    "value": "<p>Déploiement validé</p>"
+                  }
+                }
+              }
+            }
+          },
+          {
+            "method": "POST",
+            "path": "/wiki/api/v2/inline-comments",
+            "query": {},
+            "response": {
+              "status": 201,
+              "json": {
+                "id": "33333",
+                "pageId": "12345",
+                "version": {
+                  "number": 1
+                },
+                "properties": {
+                  "inline-marker": "marker1",
+                  "original-selection": "Déploiement"
+                }
+              }
+            },
+            "body": {
+              "body": {
+                "representation": "storage",
+                "value": "<p>Relu.</p>"
+              },
+              "pageId": "12345",
+              "inlineCommentProperties": {
+                "textSelection": "Déploiement",
+                "textSelectionMatchCount": 1,
+                "textSelectionMatchIndex": 0
+              }
+            }
+          }
+        ],
+        "status": 201,
+        "mutations": 1,
+        "expected": {
+          "id": "33333",
+          "pageId": "12345",
+          "version": {
+            "number": 1
+          }
+        },
+        "legacy": [
+          {
+            "method": "POST",
+            "path": "/wiki/api/v2/inline-comments",
+            "query": {},
+            "response": {
+              "status": 201,
+              "json": {
+                "id": "33333",
+                "pageId": "12345",
+                "version": {
+                  "number": 1
+                },
+                "properties": {
+                  "inline-marker": "marker1",
+                  "original-selection": "Déploiement"
+                }
+              }
+            },
+            "body": {
+              "body": {
+                "representation": "storage",
+                "value": "<p>Relu.</p>"
+              },
+              "pageId": "12345",
+              "inlineCommentProperties": {
+                "textSelection": "Déploiement",
+                "textSelectionMatchCount": 1,
+                "textSelectionMatchIndex": 0
+              }
+            }
+          }
+        ],
+        "negative": [
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/wiki/api/v2/pages/12345",
+                "query": {
+                  "body-format": "storage"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": "12345",
+                    "spaceId": "6521",
+                    "parentId": "12340",
+                    "version": {
+                      "number": 7
+                    },
+                    "body": {
+                      "storage": {
+                        "value": "<p>Déploiement Déploiement</p>"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "status": 412
+          },
+          {
+            "provider": [
+              {
+                "method": "GET",
+                "path": "/wiki/api/v2/pages/12345",
+                "query": {
+                  "body-format": "storage"
+                },
+                "response": {
+                  "status": 200,
+                  "json": {
+                    "id": "12345",
+                    "spaceId": "6521",
+                    "parentId": "12340",
+                    "version": {
+                      "number": 8
+                    },
+                    "body": {
+                      "storage": {
+                        "value": "<p>Déploiement validé</p>"
+                      }
+                    }
+                  }
+                }
+              }
+            ],
+            "status": 412
+          }
+        ],
+        "readback": {
+          "method": "GET",
+          "path": "/wiki/api/v2/inline-comments/33333",
+          "query": {},
+          "response": {
+            "status": 200,
+            "json": {
+              "id": "33333",
+              "pageId": "12345",
+              "version": {
+                "number": 1
+              },
+              "properties": {
+                "inline-marker": "marker1",
+                "original-selection": "Déploiement"
+              }
+            }
+          }
+        }
+      }
+    ]
+  },
+  "prerequisites": [
+    "confluence.scope.page",
+    "confluence.scope.anchor"
+  ]
+}

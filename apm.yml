@@ -1,4 +1,4 @@
 name: courtier-confluence
-version: 0.1.0
+version: 0.2.0
 description: Exécuter les opérations Confluence approuvées sur le socket privé du courtier HTTP KIAO.
 targets: [codex, claude]

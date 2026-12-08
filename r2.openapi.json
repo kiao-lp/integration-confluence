@@ -1,0 +1,404 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Courtier confluence",
+    "version": "0.2.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Origine HTTPS et préfixe fixés dans la connexion M3."
+    }
+  ],
+  "security": [
+    {
+      "confluenceBasic": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "confluenceBasic": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "paths": {
+    "/wiki/api/v2/pages/{id}": {
+      "get": {
+        "operationId": "confluence.scope.page",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "spaceId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "parentId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "spaceId",
+                    "parentId"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          }
+        ]
+      }
+    },
+    "/wiki/api/v2/pages/{id}/direct-children": {
+      "get": {
+        "operationId": "confluence.page.children",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "id": {
+                            "type": "string",
+                            "maxLength": 16384
+                          },
+                          "title": {
+                            "type": "string",
+                            "maxLength": 16384
+                          }
+                        },
+                        "required": [
+                          "id",
+                          "title"
+                        ]
+                      },
+                      "maxItems": 60
+                    },
+                    "_links": {
+                      "type": "object",
+                      "properties": {
+                        "next": {
+                          "type": [
+                            "string",
+                            "null"
+                          ],
+                          "maxLength": 8192
+                        }
+                      }
+                    }
+                  },
+                  "required": [
+                    "results"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          {
+            "name": "limit",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": 1
+            }
+          },
+          {
+            "name": "cursor",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 2048
+            }
+          }
+        ]
+      }
+    },
+    "/wiki/rest/api/content/{id}/label": {
+      "delete": {
+        "operationId": "confluence.label.remove",
+        "responses": {
+          "204": {
+            "description": "Acquittement"
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          {
+            "name": "name",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+            }
+          }
+        ]
+      }
+    },
+    "/wiki/api/v2/pages/{id}/properties": {
+      "get": {
+        "operationId": "confluence.content.property.get",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "results": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": true,
+                        "properties": {
+                          "key": {
+                            "const": "settings"
+                          },
+                          "value": {
+                            "type": "object",
+                            "additionalProperties": true,
+                            "properties": {
+                              "enabled": {
+                                "type": "boolean"
+                              }
+                            },
+                            "required": [
+                              "enabled"
+                            ]
+                          }
+                        },
+                        "required": [
+                          "key",
+                          "value"
+                        ]
+                      },
+                      "maxItems": 1,
+                      "minItems": 1
+                    }
+                  },
+                  "required": [
+                    "results"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          {
+            "name": "key",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "settings"
+            }
+          }
+        ]
+      }
+    },
+    "/wiki/api/v2/inline-comments": {
+      "post": {
+        "operationId": "confluence.comment.create_inline",
+        "responses": {
+          "201": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "pageId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "version": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "number": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "number"
+                      ]
+                    },
+                    "properties": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "inline-marker": {
+                          "type": "string",
+                          "maxLength": 16384
+                        },
+                        "original-selection": {
+                          "type": "string",
+                          "maxLength": 16384
+                        }
+                      },
+                      "required": [
+                        "inline-marker",
+                        "original-selection"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "pageId",
+                    "version",
+                    "properties"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "additionalProperties": false,
+                "properties": {
+                  "body": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "representation": {
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      "value": {
+                        "type": "string",
+                        "maxLength": 16384
+                      }
+                    },
+                    "required": [
+                      "representation",
+                      "value"
+                    ]
+                  },
+                  "pageId": {
+                    "type": "string",
+                    "maxLength": 16384
+                  },
+                  "inlineCommentProperties": {
+                    "type": "object",
+                    "additionalProperties": false,
+                    "properties": {
+                      "textSelection": {
+                        "type": "string",
+                        "maxLength": 16384
+                      },
+                      "textSelectionMatchCount": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      },
+                      "textSelectionMatchIndex": {
+                        "type": "integer",
+                        "minimum": 0,
+                        "maximum": 9007199254740991
+                      }
+                    },
+                    "required": [
+                      "textSelection",
+                      "textSelectionMatchCount",
+                      "textSelectionMatchIndex"
+                    ]
+                  }
+                },
+                "required": [
+                  "body",
+                  "pageId",
+                  "inlineCommentProperties"
+                ]
+              }
+            }
+          }
+        }
+      }
+    }
+  }
+}

@@ -1712,6 +1712,435 @@
         "spaceId",
         "status"
       ]
+    },
+    "scope_page_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "page-scope"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[1-9][0-9]{0,14}$"
+        },
+        "space": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[1-9][0-9]{0,14}$"
+        },
+        "parent": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[1-9][0-9]{0,14}$"
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "space",
+        "parent"
+      ]
+    },
+    "scope_page_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 16384
+        }
+      },
+      "required": [
+        "id"
+      ]
+    },
+    "page_children_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "children"
+        },
+        "page": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "page-scope"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            },
+            "space": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            },
+            "parent": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "space",
+            "parent"
+          ]
+        },
+        "children": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "type": {
+                "const": "page-scope"
+              },
+              "id": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[1-9][0-9]{0,14}$"
+              },
+              "space": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[1-9][0-9]{0,14}$"
+              },
+              "parent": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 240,
+                "pattern": "^[1-9][0-9]{0,14}$"
+              }
+            },
+            "required": [
+              "type",
+              "id",
+              "space",
+              "parent"
+            ]
+          },
+          "maxItems": 32
+        }
+      },
+      "required": [
+        "type",
+        "page",
+        "children"
+      ]
+    },
+    "page_children_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "items": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "id": {
+                "type": "string",
+                "maxLength": 16384
+              },
+              "title": {
+                "type": "string",
+                "maxLength": 16384
+              }
+            },
+            "required": [
+              "id",
+              "title"
+            ]
+          },
+          "maxItems": 60
+        }
+      },
+      "required": [
+        "items"
+      ]
+    },
+    "label_remove_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "page-label"
+        },
+        "page": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "page-scope"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            },
+            "space": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            },
+            "parent": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "space",
+            "parent"
+          ]
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[A-Za-z0-9_.-]{1,64}$"
+        }
+      },
+      "required": [
+        "type",
+        "page",
+        "label"
+      ]
+    },
+    "content_property_get_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "content-property"
+        },
+        "page": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "page-scope"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            },
+            "space": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            },
+            "parent": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "space",
+            "parent"
+          ]
+        },
+        "key": {
+          "const": "settings"
+        }
+      },
+      "required": [
+        "type",
+        "page",
+        "key"
+      ]
+    },
+    "content_property_get_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "value": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "enabled": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "enabled"
+          ]
+        }
+      },
+      "required": [
+        "value"
+      ]
+    },
+    "scope_anchor_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "page-anchor"
+        },
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[1-9][0-9]{0,14}$"
+        },
+        "space": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[1-9][0-9]{0,14}$"
+        },
+        "parent": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 240,
+          "pattern": "^[1-9][0-9]{0,14}$"
+        },
+        "anchor": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 255
+        }
+      },
+      "required": [
+        "type",
+        "id",
+        "space",
+        "parent",
+        "anchor"
+      ]
+    },
+    "scope_anchor_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "version"
+      ]
+    },
+    "comment_create_inline_resource": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "type": {
+          "const": "inline-comment"
+        },
+        "page": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "const": "page-anchor"
+            },
+            "id": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            },
+            "space": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            },
+            "parent": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            },
+            "anchor": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 255
+            }
+          },
+          "required": [
+            "type",
+            "id",
+            "space",
+            "parent",
+            "anchor"
+          ]
+        },
+        "version": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 2147483647
+        }
+      },
+      "required": [
+        "type",
+        "page",
+        "version"
+      ]
+    },
+    "comment_create_inline_r2_public": {
+      "type": "object",
+      "additionalProperties": false,
+      "properties": {
+        "id": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "pageId": {
+          "type": "string",
+          "maxLength": 16384
+        },
+        "version": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "number": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "number"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "pageId",
+        "version"
+      ]
     }
   }
 }

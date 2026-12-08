@@ -9,7 +9,7 @@ document:
 
 Un droit M3 associe le reçu approuvé, l’opération, la ressource **exacte** et la connexion. Le propriétaire fixe les valeurs de chaque paramètre fourni avec `parameterValues`. Utiliser les exemples de formes et de requêtes dans [recette.json](../tests/recette.json), le contrat OpenAPI et [le manifeste](../kiao-broker.json). Les recettes rejouent des requêtes historiques déclarées avec des données locales. Les champs publics sont la projection commune retenue. Chaque candidat illustre des variantes bornées d’usages historiques. Les filtres, formats et champs supplémentaires demandent une révision et une recette dédiées.
 
-Les lectures lient la page ou le billet à son espace. Les écritures par ID demandent un compte fournisseur dont les droits d’écriture sont limités à l’espace autorisé. Envoyer le corps storage complet et la version suivante après lecture. Les listes Confluence sont limitées à une page complète et échouent si le fournisseur indique une suite.
+Les lectures lient la page ou le billet à son espace. Les écritures par ID demandent un compte fournisseur dont les droits d’écriture sont limités à l’espace autorisé. Envoyer le corps storage complet et la version suivante après lecture. La liste des enfants suit les liens relatifs validés. Les autres listes de la première recette exigent une page complète.
 
 | Opération | Usage M1 | Méthode |
 | --- | --- | --- |
@@ -36,22 +36,21 @@ Les lectures lient la page ou le billet à son espace. Les écritures par ID dem
 | `confluence.page.versions` | `api GET /wiki/api/v2/pages/{id}/versions` | GET |
 | `confluence.task.update` | `api PUT /wiki/api/v2/tasks/{id}` | PUT |
 
-## Usages M1 en attente
+## Opérations du lot A reprises avec R2
 
-| Opération attendue | Dépendance |
-| --- | --- |
-| `confluence.page.children` | Le rattachement doit être prouvé côté worker et lié à la requête. M3 ne compose pas les appels de contrôle. La liste des enfants directs ne donne pas le spaceId de chaque élément. |
-| `confluence.label.remove` | Le fournisseur confirme la mutation sans corps JSON. M3 renverrait un échec après la mutation. |
-| `confluence.comment.create_inline` | L’ancre doit rester liée à la version lue. M3 ne peut exécuter cette vérification avant la création. |
-| `confluence.content.property.get` | La valeur JSON dépend de la propriété. Une projection exige un schéma métier approuvé par clé. |
+Les enfants sont vérifiés dans l’espace et sous le parent avant chaque page de la liste. Le commentaire inline exige la version et une sélection unique dans un paragraphe storage. Une mise à jour du fournisseur peut intervenir entre le contrôle et le POST si l’API ne prévoit pas de précondition atomique. La lecture de propriété couvre la clé `settings` et son champ public `enabled`.
+
+| Opération | Usage M1 | Route |
+| --- | --- | --- |
+| `confluence.page.children` | `page children` | `GET /wiki/api/v2/pages/{id}/direct-children` |
+| `confluence.label.remove` | `label remove` | `DELETE /wiki/rest/api/content/{id}/label` |
+| `confluence.comment.create_inline` | `création inline avec ancre sur la version lue` | `POST /wiki/api/v2/inline-comments` |
+| `confluence.content.property.get` | `propriétés de contenu (référence opérations)` | `GET /wiki/api/v2/pages/{id}/properties` |
 
 [API fournisseur](https://developer.atlassian.com/cloud/confluence/rest/v2/)
 
-## Vérifier le dépôt
+## Rejouer la recette
 
-Depuis un clone de ce dépôt, exécuter `tests/verify.sh REPERTOIRE_WORKER_M3`.
-Le worker de référence est au commit `4c88a6b734891711633d38757a6f0a1493079eaa`.
-La recette HTTPS rejoue l’ancienne requête déclarée, puis vérifie le client et le vrai courtier sur un socket Unix. Pour exécuter aussi les exemples dans une carte AI Codex et une carte System Script, fournir l’image M3 par digest dans `KIAO_TEST_BROKER_IMAGE`.
-L’inférence Codex utilise un témoin local.
+Lancer `tests/verify.sh REPERTOIRE_WORKER_R2 SKILL_HISTORIQUE` depuis ce dépôt ou son clone. Le worker de référence est au commit `dd0cce7dabc31193c5b4753b81f69431abf61b8c`. Le dossier du skill historique désigne sa révision épinglée dans la fiche A. Les tests rejouent les requêtes via les clients historiques vers des services TLS locaux et passent les nouveaux contrats par le socket R2. Les mutations sont comptées et suivies d’une relecture sur le témoin.
 
-Pour vérifier l’installation indépendante dans Codex et Claude, exécuter `tests/verify-apm.sh "$(pwd)" "$(command -v apm)"` avec APM 0.39.1.
+Définir `KIAO_TEST_BROKER_IMAGE` avec le digest de l’image de recette pour jouer aussi les exemples autorisé et refusé dans Codex et dans un System Script isolés. L’inférence de la carte AI utilise un témoin local. Lancer `tests/verify-apm.sh "$(pwd)" "$(command -v apm)"` avec APM 0.39.1 pour vérifier l’installation indépendante.

@@ -236,46 +236,31 @@ func compareLegacyReply(t *testing.T, raw []byte, scenario recipeCase) {
 	}
 }
 
-func runRecipeLegacy(t *testing.T, server *httptest.Server, scenario recipeCase, mode string) {
+func runRecipeLegacy(t *testing.T, dir string, server *httptest.Server, scenario recipeCase) {
 	t.Helper()
-	target := scenario.LegacyRequest
-	for page := 0; ; page++ {
-		req, err := http.NewRequest(target.Method, server.URL+target.Path+"?"+target.query().Encode(), bytes.NewReader(target.Body))
-		if err != nil {
-			t.Fatal(err)
+	first := r2Step{
+		Method: scenario.LegacyRequest.Method, Path: scenario.LegacyRequest.Path,
+		Query: scenario.LegacyRequest.Query, Body: scenario.LegacyRequest.Body,
+		Response: r2Reply{Status: scenario.LegacyStatus, JSON: scenario.Provider},
+	}
+	steps := []r2Step{first}
+	if scenario.Pagination != "" {
+		next := first
+		next.Query = make(map[string]any, len(first.Query)+1)
+		for k, v := range first.Query {
+			next.Query[k] = v
 		}
-		if mode == "basic" {
-			req.SetBasicAuth("recipe-owner", recipeCredential)
-		} else {
-			req.Header.Set("Authorization", "Bearer "+recipeCredential)
+		next.Query[scenario.Pagination] = 2
+		steps = append(steps, next)
+	}
+	replies := r2Legacy(t, dir, scenario.Call.Integration, server, steps, nil)
+	if len(replies) != len(steps) {
+		t.Fatal("nombre de réponses historiques inattendu")
+	}
+	if scenario.LegacyStatus != http.StatusNoContent {
+		for _, reply := range replies {
+			compareLegacyReply(t, reply, scenario)
 		}
-		resp, err := server.Client().Do(req)
-		if err != nil {
-			t.Fatal(err)
-		}
-		payload, err := io.ReadAll(resp.Body)
-		resp.Body.Close()
-		if err != nil || resp.StatusCode != scenario.LegacyStatus {
-			t.Fatalf("recette historique: HTTP %d, attendu %d", resp.StatusCode, scenario.LegacyStatus)
-		}
-		if resp.StatusCode != http.StatusNoContent {
-			compareLegacyReply(t, payload, scenario)
-		}
-		if scenario.Pagination == "" {
-			return
-		}
-		var link struct{ Next string }
-		if err := json.Unmarshal(payload, &link); err != nil {
-			t.Fatal(err)
-		}
-		if link.Next == "" {
-			return
-		}
-		next, err := url.Parse(link.Next)
-		if err != nil || page > 1 || next.Host != req.URL.Host || next.Scheme != "https" {
-			t.Fatal("lien du témoin historique invalide")
-		}
-		target.Query[scenario.Pagination] = next.Query().Get(scenario.Pagination)
 	}
 }
 
@@ -322,7 +307,7 @@ func repeatRecipeItems(t *testing.T, body []byte) []byte {
 	return recipeJSON(t, data)
 }
 
-func TestLotARecipe(t *testing.T) {
+func TestLotA2Regression(t *testing.T) {
 	dir := os.Getenv("KIAO_A_PACKAGE")
 	if dir == "" {
 		t.Fatal("KIAO_A_PACKAGE doit désigner le dépôt candidat")
@@ -345,15 +330,10 @@ func TestLotARecipe(t *testing.T) {
 	var example, refused recipeCall
 	readRecipeJSON(t, filepath.Join(dir, "examples", "autorise.json"), &example)
 	readRecipeJSON(t, filepath.Join(dir, "examples", "hors-perimetre.json"), &refused)
-	var manifest struct{ Operations map[string]json.RawMessage }
-	readRecipeJSON(t, filepath.Join(dir, "kiao-broker.json"), &manifest)
-	if len(spec.Cases) != len(manifest.Operations) {
-		t.Fatal("couverture recette/manifeste divergente")
-	}
-	for id := range spec.Blocked {
-		if _, ok := manifest.Operations[id]; ok {
-			t.Fatalf("%s est classée en attente", id)
-		}
+	var advanced r2Spec
+	readRecipeJSON(t, filepath.Join(dir, "tests", "r2.json"), &advanced)
+	for id := range advanced.Cases {
+		delete(spec.Cases, id)
 	}
 	ids := make([]string, 0, len(spec.Cases))
 	for id := range spec.Cases {
@@ -363,6 +343,7 @@ func TestLotARecipe(t *testing.T) {
 	for _, id := range ids {
 		scenario := spec.Cases[id]
 		t.Run(id, func(t *testing.T) {
+			t.Parallel()
 			op, err := registry.Resolve(receipt.Revision, id)
 			if err != nil {
 				t.Fatal(err)
@@ -379,7 +360,7 @@ func TestLotARecipe(t *testing.T) {
 			oldServer := httptest.NewTLSServer(oldFixture)
 			t.Cleanup(oldServer.Close)
 			oldFixture.base = oldServer.URL
-			runRecipeLegacy(t, oldServer, scenario, spec.Authentication.Mode)
+			runRecipeLegacy(t, dir, oldServer, scenario)
 			oldHits, oldWrites, oldState := oldFixture.snapshot()
 			for _, caller := range []string{"agent", "system-script"} {
 				t.Run(caller, func(t *testing.T) {

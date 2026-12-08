@@ -1,0 +1,124 @@
+{
+  "openapi": "3.1.1",
+  "info": {
+    "title": "Courtier confluence",
+    "version": "0.2.0"
+  },
+  "servers": [
+    {
+      "url": "/",
+      "description": "Origine HTTPS et préfixe fixés dans la connexion M3."
+    }
+  ],
+  "security": [
+    {
+      "confluenceBasic": []
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "confluenceBasic": {
+        "type": "http",
+        "scheme": "basic"
+      }
+    }
+  },
+  "paths": {
+    "/wiki/api/v2/pages/{id}": {
+      "get": {
+        "operationId": "confluence.scope.anchor",
+        "responses": {
+          "200": {
+            "description": "Réponse fournisseur",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "additionalProperties": true,
+                  "properties": {
+                    "id": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "spaceId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "parentId": {
+                      "type": "string",
+                      "maxLength": 16384
+                    },
+                    "version": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "number": {
+                          "type": "integer",
+                          "minimum": 0,
+                          "maximum": 9007199254740991
+                        }
+                      },
+                      "required": [
+                        "number"
+                      ]
+                    },
+                    "body": {
+                      "type": "object",
+                      "additionalProperties": true,
+                      "properties": {
+                        "storage": {
+                          "type": "object",
+                          "additionalProperties": true,
+                          "properties": {
+                            "value": {
+                              "type": "string",
+                              "maxLength": 16384
+                            }
+                          },
+                          "required": [
+                            "value"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "storage"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "id",
+                    "spaceId",
+                    "parentId",
+                    "version",
+                    "body"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 240,
+              "pattern": "^[1-9][0-9]{0,14}$"
+            }
+          },
+          {
+            "name": "body-format",
+            "in": "query",
+            "required": true,
+            "schema": {
+              "const": "storage"
+            }
+          }
+        ]
+      }
+    }
+  }
+}

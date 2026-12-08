@@ -20,8 +20,11 @@ YAML
 "$apm" install
 "$apm" install --frozen
 for dest in .agents .claude; do
-    for file in SKILL.md scripts/appel.sh examples/autorise.json examples/hors-perimetre.json references/operations.md; do
+    for file in SKILL.md scripts/appel.sh scripts/bytes.py references/operations.md; do
         cmp "$trial/$name/$file" "$dest/skills/$name/$file"
+    done
+    for example in "$trial/$name"/examples/*.json; do
+        cmp "$example" "$dest/skills/$name/examples/${example##*/}"
     done
     printf '%s\n' "Installation indépendante vérifiée $dest/skills/$name"
 done

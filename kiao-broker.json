@@ -2,7 +2,9 @@
   "schemaVersion": 1,
   "integration": "confluence",
   "contracts": [
-    "openapi.json"
+    "openapi.json",
+    "r2.openapi.json",
+    "r2.anchor.openapi.json"
   ],
   "operations": {
     "confluence.content.search": {
@@ -815,6 +817,245 @@
           ]
         }
       }
+    },
+    "confluence.scope.page": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/scope_page_resource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        }
+      },
+      "authentication": {
+        "scheme": "confluenceBasic",
+        "connectionType": "atlassian-confluence"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/scope_page_r2_public",
+          "select": {
+            "id": "/id"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/id"
+            },
+            {
+              "body": "/spaceId",
+              "resource": "/space"
+            },
+            {
+              "body": "/parentId",
+              "resource": "/parent"
+            }
+          ]
+        }
+      }
+    },
+    "confluence.page.children": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/page_children_resource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/page/id"
+        },
+        "query.limit": {
+          "const": 1
+        }
+      },
+      "authentication": {
+        "scheme": "confluenceBasic",
+        "connectionType": "atlassian-confluence"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/page_children_r2_public",
+          "select": {
+            "items": "/results"
+          },
+          "filterRows": {
+            "items": {
+              "allow": "/children",
+              "fields": {
+                "/id": "/id"
+              }
+            }
+          }
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "confluence.scope.page",
+          "resource": "/page"
+        },
+        {
+          "operationId": "confluence.scope.page",
+          "eachResource": "/children"
+        }
+      ],
+      "pagination": {
+        "query": "cursor",
+        "next": "/_links/next",
+        "items": "items",
+        "maxPages": 3
+      }
+    },
+    "confluence.label.remove": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/label_remove_resource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/page/id"
+        },
+        "query.name": {
+          "fromResource": "/label"
+        }
+      },
+      "authentication": {
+        "scheme": "confluenceBasic",
+        "connectionType": "atlassian-confluence"
+      },
+      "response": {
+        "204": {
+          "empty": true
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "confluence.scope.page",
+          "resource": "/page"
+        }
+      ]
+    },
+    "confluence.content.property.get": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/content_property_get_resource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/page/id"
+        },
+        "query.key": {
+          "fromResource": "/key"
+        }
+      },
+      "authentication": {
+        "scheme": "confluenceBasic",
+        "connectionType": "atlassian-confluence"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/content_property_get_r2_public",
+          "select": {
+            "value": "/results/0/value"
+          }
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "confluence.scope.page",
+          "resource": "/page"
+        }
+      ]
+    },
+    "confluence.scope.anchor": {
+      "contract": "r2.anchor.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/scope_anchor_resource",
+      "bindings": {
+        "path.id": {
+          "fromResource": "/id"
+        },
+        "query.body-format": {
+          "const": "storage"
+        }
+      },
+      "authentication": {
+        "scheme": "confluenceBasic",
+        "connectionType": "atlassian-confluence"
+      },
+      "response": {
+        "200": {
+          "publicSchema": "schemas.json#/$defs/scope_anchor_r2_public",
+          "select": {
+            "version": "/version/number"
+          },
+          "requireEqual": [
+            {
+              "body": "/id",
+              "resource": "/id"
+            },
+            {
+              "body": "/spaceId",
+              "resource": "/space"
+            },
+            {
+              "body": "/parentId",
+              "resource": "/parent"
+            }
+          ],
+          "requireText": [
+            {
+              "body": "/body/storage/value",
+              "resource": "/anchor",
+              "format": "storageParagraph"
+            }
+          ]
+        }
+      }
+    },
+    "confluence.comment.create_inline": {
+      "contract": "r2.openapi.json",
+      "resourceSchema": "schemas.json#/$defs/comment_create_inline_resource",
+      "bindings": {
+        "body#/body/representation": {
+          "const": "storage"
+        },
+        "body#/body/value": {
+          "fromParameters": "/text"
+        },
+        "body#/pageId": {
+          "fromResource": "/page/id"
+        },
+        "body#/inlineCommentProperties/textSelection": {
+          "fromResource": "/page/anchor"
+        },
+        "body#/inlineCommentProperties/textSelectionMatchCount": {
+          "const": 1
+        },
+        "body#/inlineCommentProperties/textSelectionMatchIndex": {
+          "const": 0
+        }
+      },
+      "authentication": {
+        "scheme": "confluenceBasic",
+        "connectionType": "atlassian-confluence"
+      },
+      "response": {
+        "201": {
+          "publicSchema": "schemas.json#/$defs/comment_create_inline_r2_public",
+          "select": {
+            "id": "/id",
+            "pageId": "/pageId",
+            "version": "/version"
+          },
+          "requireEqual": [
+            {
+              "body": "/pageId",
+              "resource": "/page/id"
+            }
+          ]
+        }
+      },
+      "preflight": [
+        {
+          "operationId": "confluence.scope.anchor",
+          "resource": "/page",
+          "version": {
+            "body": "/version",
+            "resource": "/version"
+          }
+        }
+      ]
     }
   }
 }
