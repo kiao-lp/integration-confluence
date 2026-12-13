@@ -1,4 +1,4 @@
-name: courtier-confluence
-version: 0.2.0
-description: Exécuter les opérations Confluence approuvées sur le socket privé du courtier HTTP KIAO.
+name: managed-confluence
+version: 0.3.0
+description: Confluence · accès contrôlé. Exécuter les opérations Confluence approuvées sur le socket privé du courtier HTTP KIAO.
 targets: [codex, claude]

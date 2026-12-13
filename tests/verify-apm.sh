@@ -1,7 +1,7 @@
 #!/bin/sh
 set -eu
 repo=$1
-name=${repo##*/}
+name=managed-confluence
 apm=$2
 trial=$(mktemp -d /tmp/kiao-a-apm-XXXXXXXX)
 trap 'rm -rf -- "$trial"' EXIT
@@ -20,7 +20,7 @@ YAML
 "$apm" install
 "$apm" install --frozen
 for dest in .agents .claude; do
-    for file in SKILL.md scripts/appel.sh scripts/bytes.py references/operations.md; do
+    for file in SKILL.md agents/openai.yaml scripts/appel.sh scripts/bytes.py references/operations.md; do
         cmp "$trial/$name/$file" "$dest/skills/$name/$file"
     done
     for example in "$trial/$name"/examples/*.json; do
